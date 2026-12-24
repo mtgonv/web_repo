@@ -22,12 +22,13 @@ const CABECERAS = {
     "default-src 'self'; img-src 'self' https://losdigitales.studio; base-uri 'none'; form-action 'self'; object-src 'none'",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
-  "X-Robots-Tag": "noindex",
   "Cache-Control": "no-cache"
 };
 
 function responder(res, codigo, cuerpo, tipo = "application/json; charset=utf-8") {
-  res.writeHead(codigo, { ...CABECERAS, "Content-Type": tipo });
+  const cabeceras = { ...CABECERAS, "Content-Type": tipo };
+  if (!tipo.startsWith("text/")) cabeceras["X-Robots-Tag"] = "noindex";
+  res.writeHead(codigo, cabeceras);
   res.end(typeof cuerpo === "string" || Buffer.isBuffer(cuerpo) ? cuerpo : JSON.stringify(cuerpo));
 }
 
