@@ -120,8 +120,18 @@ const server = http.createServer((req, res) => {
   });
 });
 
+async function limpiar() {
+  try {
+    console.log(`Borrado a 12 meses: ${await base.borrarVencidos()} contactos eliminados`);
+  } catch (e) {
+    console.error("No se pudo ejecutar el borrado a 12 meses:", e.code || e.message);
+  }
+}
+
 if (require.main === module) {
   server.listen(PORT, "0.0.0.0", () => console.log(`Servidor activo en el puerto ${PORT}`));
+  limpiar();
+  setInterval(limpiar, 24 * 60 * 60 * 1000).unref();
 }
 
 module.exports = server;

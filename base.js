@@ -50,9 +50,18 @@ async function guardar(c) {
   );
 }
 
+// Plazo declarado en la política de privacidad: 12 meses desde el chequeo.
+async function borrarVencidos() {
+  await preparar();
+  const [r] = await conexion().query(
+    "DELETE FROM chequeo_21719_contactos WHERE creado < NOW() - INTERVAL 12 MONTH"
+  );
+  return r.affectedRows;
+}
+
 async function comprobar() {
   await preparar();
   await conexion().query("SELECT 1");
 }
 
-module.exports = { guardar, comprobar };
+module.exports = { guardar, borrarVencidos, comprobar };
