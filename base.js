@@ -14,6 +14,7 @@ function conexion() {
     database: process.env.DB_NAME,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
+    ssl: process.env.DB_SIN_TLS ? undefined : { rejectUnauthorized: true },
     connectionLimit: 4,
     connectTimeout: 8000,
     charset: "utf8mb4"

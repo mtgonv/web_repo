@@ -7,5 +7,5 @@ Cuestionario gratuito de Los Digitales Studio para que una pyme conozca qué le 
 - `base.js`: guarda contactos en MySQL (`chequeo_21719_contactos`) con las variables `DB_*` del hosting.
 - `/salud`: comprueba la aplicación y la conexión a la base.
 
-Uso local: `npm install`, `npm test`, `npm start`.
+Uso local: `npm install`, `npm test`, `npm start`. Si tu MySQL local no usa TLS, define `DB_SIN_TLS=1`.
 Despliegue: subir a `main` y pulsar Update Preview en GoDaddy.
