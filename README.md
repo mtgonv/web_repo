@@ -1,1 +1,11 @@
-# web_repo
+# Chequeo Ley 21.719
+
+Cuestionario gratuito de Los Digitales Studio para que una pyme conozca qué le falta frente a la Ley 21.719.
+
+- `preguntas.js`: preguntas, acciones y artículos.
+- `evaluacion.js`: cálculo del puntaje.
+- `base.js`: guarda contactos en MySQL (`chequeo_21719_contactos`) con las variables `DB_*` del hosting.
+- `/salud`: comprueba la aplicación y la conexión a la base.
+
+Uso local: `npm install`, `npm test`, `npm start`.
+Despliegue: subir a `main` y pulsar Update Preview en GoDaddy.

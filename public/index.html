@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Chequeo Ley 21.719 para pymes | Los Digitales Studio</title>
+<meta name="description" content="Doce preguntas para saber qué le falta a tu negocio frente a la Ley 21.719 de protección de datos personales.">
+<link rel="icon" href="https://losdigitales.studio/wp-content/uploads/2025/12/cropped-logo-32x32.png">
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+<header class="barra">
+  <a href="https://losdigitales.studio/"><img src="https://losdigitales.studio/wp-content/uploads/2025/10/vecteezy_triangle-valknut_36640514-Recuperado-scaled.png" alt="Los Digitales Studio" width="160" height="35"></a>
+</header>
+
+<main id="contenido">
+  <section id="inicio" class="inicio">
+    <p class="antetitulo">Chequeo Ley 21.719</p>
+    <h1 tabindex="-1">Los datos de tus clientes,<br>¿están en orden?</h1>
+    <p class="bajada">Están en el WhatsApp, en una planilla y en el formulario del sitio. Responde doce preguntas y sabrás qué ordenar primero para la nueva ley de protección de datos.</p>
+    <button id="comenzar" class="boton" type="button">Comenzar el chequeo</button>
+    <p class="nota">Es gratuito y ves tu resultado sin dejar el correo.</p>
+    <p class="vigencia">La Ley 21.719 entra en vigencia el 15 de octubre de 2027, según la <a href="https://www.bcn.cl/leychile/navegar?idLey=21855">Ley 21.855</a>.</p>
+  </section>
+
+  <section id="cuestionario" class="columna" hidden>
+    <p class="antetitulo" id="paso"></p>
+    <progress id="avance" max="12" value="0" aria-label="Avance del chequeo"></progress>
+    <h2 id="pregunta" tabindex="-1"></h2>
+    <p id="ayuda"></p>
+    <div id="opciones" class="opciones" role="group" aria-labelledby="pregunta"></div>
+    <button id="volver" class="enlace" type="button">Volver</button>
+  </section>
+
+  <section id="resultado" class="columna" hidden>
+    <p class="antetitulo">Tu resultado</p>
+    <h2 id="nivel" tabindex="-1"></h2>
+    <p class="cifra"><span id="puntaje"></span><small>de 100 puntos</small></p>
+    <p id="resumen"></p>
+    <div id="primera" class="tarjeta" hidden>
+      <p class="antetitulo">Empieza por aquí</p>
+      <h3 id="primera-area"></h3>
+      <p id="primera-accion"></p>
+    </div>
+    <form id="formulario" novalidate>
+      <h3>Recibe el informe completo en pantalla</h3>
+      <p>Incluye el estado de cada área, qué hacer en cada una y el artículo de la ley que corresponde. Puedes imprimirlo o guardarlo como PDF.</p>
+      <label for="nombre">Nombre</label>
+      <input id="nombre" name="nombre" autocomplete="name" maxlength="100" required>
+      <label for="correo">Correo</label>
+      <input id="correo" name="correo" type="email" autocomplete="email" maxlength="254" required>
+      <label for="empresa">Empresa (opcional)</label>
+      <input id="empresa" name="empresa" autocomplete="organization" maxlength="120">
+      <label class="casilla"><input id="acepta" name="acepta" type="checkbox" required> <span id="texto-consentimiento"></span></label>
+      <p class="nota">Puedes pedir que los corrijamos o eliminemos en <a href="mailto:contacto@losdigitales.studio">contacto@losdigitales.studio</a>. Lee la <a href="https://losdigitales.studio/politica-de-privacidad/" target="_blank" rel="noopener">política de privacidad</a>.</p>
+      <p id="error" class="error" role="alert"></p>
+      <button class="boton" type="submit">Ver el informe completo</button>
+    </form>
+  </section>
+
+  <section id="informe" class="columna" hidden>
+    <p class="antetitulo">Informe Ley 21.719</p>
+    <h2 id="informe-titulo" tabindex="-1"></h2>
+    <p id="aviso-guardado" class="error" hidden>No pudimos guardar tus datos, así que no te contactaremos. El informe está completo: guárdalo antes de cerrar.</p>
+    <div id="bloque-brechas">
+      <h3>Qué hacer, en orden</h3>
+      <ol id="brechas" class="lista"></ol>
+    </div>
+    <h3>Estado de cada área</h3>
+    <ul id="areas" class="estados"></ul>
+    <button id="imprimir" class="boton contorno" type="button">Imprimir o guardar en PDF</button>
+    <div class="cierre">
+      <h3>Revisemos tu caso</h3>
+      <p>Miramos tus formularios, tu base y tus herramientas, y te decimos qué cambiar y en qué orden.</p>
+      <a class="boton claro" href="https://losdigitales.studio/consultoria-estrategica-digital/">Agenda una sesión</a>
+    </div>
+  </section>
+
+  <p id="fallo" class="columna error" role="alert"></p>
+</main>
+
+<footer>
+  <p>Este chequeo es orientación general y no reemplaza la asesoría de un abogado. Los artículos citados corresponden a la Ley 19.628 con las modificaciones de la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1209272">Ley 21.719</a>.</p>
+  <p>Los Digitales Studio, Santiago de Chile</p>
+</footer>
+<script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,14 +1,18 @@
 {
-  "name": "web-repo",
+  "name": "chequeo-ley-21719",
   "version": "1.0.0",
+  "description": "Chequeo gratuito sobre la Ley 21.719 para pymes, de Los Digitales Studio",
   "private": true,
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "build": "echo \"Sin paso de build\""
+    "build": "echo \"Sin paso de build\"",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=22"
   },
-  "dependencies": {}
+  "dependencies": {
+    "mysql2": "^3.27.0"
+  }
 }
